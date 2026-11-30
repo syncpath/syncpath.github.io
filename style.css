@@ -28,8 +28,6 @@ footer {
 }
 
 
-
-
 header {
   background-color: #16324f;
   position: sticky;
@@ -39,9 +37,13 @@ header {
 
 header nav {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.nav-links {
+  display: contents;
 }
 
 header nav a {
@@ -69,9 +71,6 @@ header nav a[aria-current="page"] {
   margin-right: auto;
   padding: 8px 16px 8px 12px;
 }
-
-
-
 
 
 .logo {
@@ -106,10 +105,6 @@ header nav a[aria-current="page"] {
   background-color: #e79236;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
 }
-
-
-
-
 
 
 main h1 {
@@ -206,9 +201,6 @@ main figcaption {
 }
 
 
-
-
-
 .tasks-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -239,10 +231,6 @@ main figcaption {
 }
 
 
-
-
-
-
 footer {
   border-top: 1px solid #d5dee5;
   color: #52616b;
@@ -250,15 +238,36 @@ footer {
 }
 
 
-
-
-
-
-
 @media (max-width: 700px) {
   .tasks-grid {
     grid-template-columns: 1fr;
   }
+
+  header {
+    position: static;
+  }
+
+  header nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  header nav a {
+    padding: 8px 12px;
+    white-space: normal;
+  }
+
+  header nav .brand {
+    margin: 0 0 6px;
+  }
+
+  .brand span:last-child {
+    display: inline;
+  }
+
 }
 
 @media (max-width: 600px) {
@@ -318,5 +327,23 @@ footer {
 
   header nav a {
     padding: 8px 4px;
+  }
+}
+
+@media (width > 700px) {
+  header nav {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 24px;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-self: end;
+    max-width: 100%;
+    gap: 4px 8px;
+    padding-block: 9px;
   }
 }
