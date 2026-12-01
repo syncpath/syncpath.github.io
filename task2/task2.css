@@ -1,9 +1,7 @@
 .scene {
   position: relative;
-  width: 100%;
-  max-width: 540px;
-  aspect-ratio: 1;
-  container-type: inline-size;
+  width: 540px;
+  height: 540px;
   background: white;
   box-shadow: 0 2px 8px #999;
   overflow: hidden;
@@ -252,4 +250,23 @@
   border-bottom: 18px solid #d94332;
   border-bottom-left-radius: 55px;
   z-index: 3;
+}
+
+@media (max-width: 600px) {
+  .scene {
+    zoom: 0.75;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 450px) {
+  .scene {
+    zoom: 0.6;
+  }
+}
+
+@media (max-width: 360px) {
+  .scene {
+    zoom: 0.5;
+  }
 }
