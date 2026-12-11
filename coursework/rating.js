@@ -6,6 +6,8 @@ const score = Number(params.get('score'));
 const reason = params.get('reason');
 const id = params.get('id');
 const records = [];
+const clear = document.querySelector('#clear');
+const resultKeys = () => Object.keys(localStorage).filter(key => key.startsWith(prefix));
 
 if (
   name &&
@@ -21,7 +23,9 @@ if (
 
 try {
   if (records.length) localStorage.setItem(prefix + id, JSON.stringify(records[0]));
-  for (const key of Object.keys(localStorage).filter(key => key.startsWith(prefix))) {
+  const keys = resultKeys();
+  clear.hidden = keys.length === 0;
+  for (const key of keys) {
     try {
       records.push(JSON.parse(localStorage.getItem(key)));
     } catch {
@@ -52,3 +56,13 @@ if (!best.size) {
   cell.colSpan = 3;
   cell.textContent = 'Пока нет сыгранных партий.';
 }
+
+clear.onclick = () => {
+  if (!confirm('Удалить все сохранённые результаты игры?')) return;
+  try {
+    for (const key of resultKeys()) localStorage.removeItem(key);
+    location.replace('rating.html');
+  } catch {
+    document.querySelector('#note').textContent = 'Не удалось очистить рейтинг.';
+  }
+};

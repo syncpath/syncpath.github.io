@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Задание 5</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="task5.css" />
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="../index.html">
+        <span class="logo"></span>
+        <span>go-awards</span>
+      </a>
+
+
+      <div class="nav-links">
+        <a href="../index.html">Главная</a>
+        <a href="../how-it-works.html">Как это работает</a>
+        <a href="../tasks.html" aria-current="page">Задания</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="words-page">
+    <h1>Задание «Слова»</h1>
+    <p class="words-hint">
+      Введите слова через тире и нажмите «Разобрать». Элементы из левого поля
+      можно перетаскивать в синее поле и обратно. Нажатие на элемент в синем
+      поле выводит его слово в красное поле.
+    </p>
+
+    <div class="words">
+      <section class="box box-3">
+        <div class="field" id="field"></div>
+      </section>
+
+      <section class="box box-2">
+        <div class="pool" id="pool"></div>
+      </section>
+
+      <section class="box box-1">
+        <form class="controls" id="form">
+          <input class="input" id="input" type="text" autocomplete="off" value="лес - бочка - 20 - бык - крик - 3 - Бок"
+            aria-label="Строка со словами через тире" />
+          <button class="button" type="submit">Разобрать</button>
+        </form>
+        <p class="message" id="message"></p>
+        <div class="output" id="output"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <h2>Об авторе</h2>
+    <p>Учебный проект Салавата Яббарова</p>
+    <p>
+      Место обучения: Санкт-Петербургский политехнический университет
+      имени Петра Великого.
+    </p>
+    <p>Почта: yabbarov.si@edu.spbstu.ru</p>
+  </footer>
+
+  <script src="task5.js"></script>
+</body>
+
+</html>

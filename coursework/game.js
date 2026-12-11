@@ -2,7 +2,10 @@ const $ = selector => document.querySelector(selector);
 const field = $('#field'),
   message = $('#message'),
   next = $('#next');
-const player = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 32);
+const params = new URLSearchParams(location.search);
+const preview = params.get('preview') === '1';
+const player = preview ? 'Режим преподавателя' : (params.get('name') || '').trim().slice(0, 32);
+const levels = document.querySelectorAll('.levels li');
 const names = ['Даша', 'Варя', 'Люба', 'Аня', 'Маша', 'Лида', 'Зоя', 'Нина'];
 const greetings = ['Привет!', 'Доброго дня!', 'Рада тебя видеть!', 'У тебя получится!'];
 const paints = {
@@ -37,6 +40,8 @@ const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte =>
 let level = 0,
   round = 0,
   points = 0,
+  roundStartPoints = 0,
+  stopDrag,
   deadline,
   reactionTimer,
   active,
@@ -47,8 +52,13 @@ const stage = () => 'Игра ' + (level + 1) + '/3 | Раунд ' + (round + 1)
 function finish(reason) {
   if (finished) return;
   finished = true;
+  stopDrag?.();
   clearInterval(reactionTimer);
   active = false;
+  if (preview) {
+    location.replace('index.html');
+    return;
+  }
   location.replace(
     'rating.html?' +
       new URLSearchParams({ id, name: player, score: points, reason, stage: stage() })
@@ -75,11 +85,11 @@ function won() {
   clearInterval(reactionTimer);
   add(10 * (level + 1));
   active = false;
-  if (round === 2 && level === 2) return finish('win');
+  if (round === 2 && level === 2 && !preview) return finish('win');
   message.textContent = round === 2 ? 'Уровень пройден!' : 'Раунд пройден!';
   next.textContent = round === 2 ? 'Следующая игра' : 'Следующий раунд';
-  next.hidden = false;
-  next.focus();
+  next.hidden = round === 2 && level === 2;
+  if (!next.hidden) next.focus();
 }
 
 next.onclick = () => {
@@ -88,6 +98,13 @@ next.onclick = () => {
     round = 0;
     level++;
   }
+  start();
+};
+
+$('#retry').onclick = () => {
+  if (finished || (active && !playing())) return;
+  points = roundStartPoints;
+  add(0);
   start();
 };
 
@@ -134,8 +151,11 @@ function showSpeech(button, text) {
 
   function position() {
     if (
-      !active || !bubble.isConnected || button.disabled ||
-      button.style.visibility === 'hidden' || performance.now() >= until
+      !active ||
+      !bubble.isConnected ||
+      button.disabled ||
+      button.style.visibility === 'hidden' ||
+      performance.now() >= until
     ) {
       bubble.remove();
       return;
@@ -144,7 +164,8 @@ function showSpeech(button, text) {
     const doll = button.getBoundingClientRect();
     const above = doll.top - bounds.top - field.clientTop - bubble.offsetHeight - 4;
     const center = doll.left - bounds.left + (doll.width - bubble.offsetWidth) / 2;
-    bubble.style.left = Math.max(0, Math.min(center, field.clientWidth - bubble.offsetWidth)) + 'px';
+    bubble.style.left =
+      Math.max(0, Math.min(center, field.clientWidth - bubble.offsetWidth)) + 'px';
     bubble.style.top = (above >= 0 ? above : doll.bottom - bounds.top - field.clientTop + 4) + 'px';
     requestAnimationFrame(position);
   }
@@ -236,7 +257,7 @@ function assembly() {
           ],
           { duration: 480, fill: 'forwards' }
         ).finished;
-        if (!playing()) return;
+        if (!source.button.isConnected || !playing()) return;
         source.button.style.visibility = 'hidden';
         if (nest) dest.filled = true;
         if (close) {
@@ -380,6 +401,7 @@ function journey() {
     const pointer = drag.id;
     drag.events.abort();
     drag = null;
+    stopDrag = undefined;
     if (handle.hasPointerCapture(pointer)) handle.releasePointerCapture(pointer);
   }
   handle.onpointerdown = e => {
@@ -411,6 +433,7 @@ function journey() {
       options
     );
     window.addEventListener('blur', release, options);
+    stopDrag = release;
     handle.setPointerCapture(e.pointerId);
   };
 
@@ -451,13 +474,17 @@ function clock() {
 }
 
 function start() {
+  clearInterval(reactionTimer);
+  stopDrag?.();
+  roundStartPoints = points;
   field.replaceChildren();
   field.dataset.game = ['assemble', 'find', 'grow'][level];
   next.hidden = true;
   message.textContent = '';
-  document.querySelectorAll('.levels li').forEach((item, index) => {
-    if (index === level) item.setAttribute('aria-current', 'step');
-    else item.removeAttribute('aria-current');
+  levels.forEach((item, index) => {
+    const label = preview ? item.firstElementChild : item;
+    if (index === level) label.setAttribute('aria-current', 'step');
+    else label.removeAttribute('aria-current');
   });
   $('#stage').textContent = stage();
   $('#title').textContent = games[level];
@@ -470,6 +497,22 @@ function start() {
     swayNext = !swayNext;
   }, 5000);
   clock();
+}
+
+if (preview) {
+  levels.forEach((item, index) => {
+    const button = document.createElement('button');
+    button.textContent = item.textContent;
+    button.onclick = () => {
+      if (finished) return;
+      level = index;
+      round = 0;
+      points = 0;
+      add(0);
+      start();
+    };
+    item.replaceChildren(button);
+  });
 }
 
 if (player) {

@@ -44,9 +44,15 @@ form,
 }
 
 header {
-  justify-content: space-between;
   border: 1px solid var(--line);
   padding: 8px 16px
+}
+
+.game-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px
 }
 
 header,
@@ -60,7 +66,14 @@ footer,
 header span {
   border-left: 2px solid var(--red);
   padding-left: 10px;
-  font-size: 15px
+  font-size: 15px;
+  overflow-wrap: anywhere
+}
+
+.site-link {
+  margin-left: auto;
+  font-size: 14px;
+  text-underline-offset: 3px
 }
 
 .levels {
@@ -73,6 +86,21 @@ header span {
 .levels li {
   text-align: center;
   min-width: 0
+}
+
+.levels li:has(> button) {
+  padding: 0;
+  border: 0
+}
+
+.levels button {
+  width: 100%;
+  height: 100%;
+  font: inherit
+}
+
+.result-actions {
+  padding: 0
 }
 
 .levels li+li {
@@ -425,7 +453,11 @@ td {
 
 @media (max-width: 600px) {
   .levels li {
-    flex: 1;
+    flex: 1
+  }
+
+  .levels li,
+  .levels button {
     padding: 6px 3px;
     font-size: 14px
   }

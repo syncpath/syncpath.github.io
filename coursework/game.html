@@ -11,7 +11,13 @@
 
 <body>
   <main>
-    <header><strong>Матрёшка</strong><span id="player"></span></header>
+    <header>
+      <div class="game-heading">
+        <strong>Матрёшка</strong>
+        <span id="player"></span>
+      </div>
+      <a class="site-link" href="../index.html">На главную сайта</a>
+    </header>
     <ol class="levels" aria-label="Уровни игры">
       <li>Собери семью</li>
       <li>Найди по приметам</li>
@@ -24,7 +30,10 @@
         <p id="rules"></p>
       </div>
       <div id="field" aria-label="Игровое поле"></div>
-      <footer><button id="leave">Завершить уровень</button><button id="next" class="primary" hidden></button>
+      <footer>
+        <button id="leave">Завершить уровень</button>
+        <button id="retry">Повторить раунд</button>
+        <button id="next" class="primary" hidden></button>
         <p id="message" role="status"></p>
       </footer>
     </section>
