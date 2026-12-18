@@ -32,6 +32,38 @@ main {
   padding: 3vh 0
 }
 
+.game-page main {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 540px;
+  padding: 10px 0 28px
+}
+
+.game-page .card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0
+}
+
+.game-page .levels {
+  margin: 8px 0
+}
+
+.game-page .brief,
+.game-page footer {
+  padding: 10px 16px
+}
+
+.game-page h1 {
+  font-size: 28px
+}
+
+.game-page .meta {
+  margin-bottom: 4px
+}
+
 header,
 .meta,
 footer,
@@ -275,7 +307,64 @@ td {
   color: var(--red)
 }
 
+.achievements {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px
+}
+
+.achievement-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.achievement-heading h2 {
+  margin: 0;
+  font-size: 22px
+}
+
+.achievement-heading select {
+  font: inherit;
+  color: inherit;
+  max-width: 180px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 3px 6px
+}
+
+#achievement-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+  margin: 12px 0 0
+}
+
+#achievement-list li {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  color: #675e51
+}
+
+#achievement-list .earned {
+  border-color: #327346;
+  background: #e4ecda;
+  color: #255635
+}
+
+#achievement-list span {
+  display: block;
+  font-size: 14px
+}
+
 #field {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
   position: relative;
   overflow: hidden;
   border-block: 1px solid var(--line);
@@ -284,10 +373,11 @@ td {
 
 #field[data-game=assemble] {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   place-items: center;
-  padding: 14px 0;
-  gap: 12px;
+  padding: 6px 0;
+  gap: 4px;
 }
 
 .piece {
@@ -312,11 +402,19 @@ td {
 }
 
 .shape {
-  width: var(--width);
+  width: min(var(--width), var(--fit-width));
   aspect-ratio: 288 / 496;
   display: block;
   position: relative;
   pointer-events: none
+}
+
+[data-game=find] .shape {
+  width: min(var(--width), 23cqh)
+}
+
+[data-game=grow] .shape {
+  width: min(var(--width), calc(var(--fit-width) * 1.18))
 }
 
 .shape img {
@@ -334,9 +432,26 @@ td {
   bottom: 0
 }
 
-.top .lower,
-.bottom .upper {
+.top > .shape > .lower,
+.bottom > .shape > .upper {
   visibility: hidden
+}
+
+.nested {
+  display: none;
+  position: absolute;
+  left: 16%;
+  width: 68%;
+  bottom: 24%;
+  aspect-ratio: 288 / 496
+}
+
+.bottom > .shape > .nested {
+  display: block
+}
+
+.bottom > .shape > .lower {
+  z-index: 1
 }
 
 .inverted .shape {
@@ -351,24 +466,35 @@ td {
   pointer-events: none
 }
 
-#field[data-game=find] {
-  height: clamp(440px, 58vh, 660px)
-}
-
 [data-game=find] .piece {
   position: absolute;
   left: 0;
   top: 0;
-  will-change: transform
+  will-change: transform;
+  pointer-events: none
+}
+
+.catch-circle {
+  position: absolute;
+  width: min(var(--diameter), var(--fit-diameter));
+  aspect-ratio: 1;
+  border: 2px dashed #327346;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff9eb;
+  background: #32734612;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2
+}
+
+.in-circle:not(.caught) {
+  border-color: #327346;
+  background: #f7f1e4a0
 }
 
 .caught {
   opacity: .4;
   filter: grayscale(1)
-}
-
-#field[data-game=grow] {
-  height: clamp(360px, 49vh, 540px)
 }
 
 .road {
@@ -387,12 +513,12 @@ td {
 
 .edge {
   stroke: #b49768;
-  stroke-width: 36px
+  stroke-width: calc(var(--road-width) + 4px)
 }
 
 .sand {
   stroke: #e8cf98;
-  stroke-width: 32px
+  stroke-width: var(--road-width)
 }
 
 .stitches {
@@ -403,7 +529,7 @@ td {
 
 .house {
   position: absolute;
-  width: clamp(92px, 17%, 185px);
+  width: min(17%, 185px, 58cqh);
   transform: translate(-50%, -92%);
   pointer-events: none
 }
@@ -417,8 +543,8 @@ td {
 .drag-handle {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 30px;
-  height: 30px;
+  width: min(30px, var(--road-width));
+  height: min(30px, var(--road-width));
   padding: 0;
   border: 2px solid #fff9eb;
   border-radius: 50%;
@@ -440,7 +566,7 @@ td {
 .sizes {
   position: absolute;
   left: 50%;
-  bottom: 12px;
+  bottom: 4px;
   transform: translateX(-50%);
   flex-wrap: nowrap;
   white-space: nowrap;
@@ -469,14 +595,6 @@ td {
   .portrait {
     width: 76px;
     grid-row: 1
-  }
-
-  [data-game=assemble] .shape {
-    width: calc(var(--width)*.8)
-  }
-
-  #field[data-game=find] {
-    height: 560px
   }
 
   .tag {

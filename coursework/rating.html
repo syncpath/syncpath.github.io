@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Матрёшка | Рейтинг</title>
-  <link rel="stylesheet" href="game.css">
-  <script defer src="rating.js"></script>
+  <link rel="stylesheet" href="game.css?v=6">
+  <script defer src="rating.js?v=8"></script>
 </head>
 
 <body>
@@ -30,6 +30,13 @@
         <button id="clear" hidden>Очистить рейтинг</button>
         <a class="site-link" href="../index.html">На главную сайта</a>
       </footer>
+      <section class="achievements">
+        <div class="achievement-heading">
+          <h2>Достижения <span id="achievement-count"></span></h2>
+          <label for="achievement-player">Игрок <select id="achievement-player"></select></label>
+        </div>
+        <ul id="achievement-list"></ul>
+      </section>
     </section>
   </main>
 </body>
