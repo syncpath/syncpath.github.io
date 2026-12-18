@@ -1,6 +1,6 @@
 @font-face {
   font-family: Produkt;
-  src: url('fonts/Produkt-Regular.otf') format('opentype');
+  src: url('../fonts/Produkt-Regular.otf') format('opentype');
   font-display: swap
 }
 
@@ -22,7 +22,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  background: linear-gradient(#f9efdddf, #f9efddbc), url('images/bg.jpg') center/cover fixed;
+  background: linear-gradient(#f9efdddf, #f9efddbc), url('../images/bg.jpg') center/cover fixed;
   font: 16px/1.45 Produkt, Tahoma, Arial, sans-serif
 }
 
@@ -368,7 +368,7 @@ td {
   position: relative;
   overflow: hidden;
   border-block: 1px solid var(--line);
-  background: linear-gradient(#faf1decc, #f8edd6c9), url('images/bg_games.webp') center/auto 100%
+  background: linear-gradient(#faf1decc, #f8edd6c9), url('../images/bg_games.webp') center/auto 100%
 }
 
 #field[data-game=assemble] {

@@ -4,7 +4,7 @@ const field = $('#field'),
   next = $('#next');
 if (location.protocol === 'file:') {
   const link = $('.site-link');
-  link.href = 'index.html';
+  link.href = '../index.html';
   link.textContent = 'В меню игры';
 }
 const params = new URLSearchParams(location.search);
@@ -73,7 +73,7 @@ function finish(reason) {
   active = false;
   document.onkeydown = null;
   if (preview) {
-    location.replace('index.html');
+    location.replace('../index.html');
     return;
   }
   if (reason === 'win' && clean) earned.add('clean');
@@ -149,8 +149,8 @@ function doll(name, shawl, skirt, width, part = 'whole', tag = 'button') {
       <img class="lower" draggable="false" alt="">
     </span>
     <span class="tag"></span>`;
-  button.querySelector('.upper').src = 'images/dolls/' + shawl + '-top.png';
-  button.querySelector('.lower').src = 'images/dolls/' + skirt + '-bottom.png';
+  button.querySelector('.upper').src = '../images/dolls/' + shawl + '-top.png';
+  button.querySelector('.lower').src = '../images/dolls/' + skirt + '-bottom.png';
   button.querySelector('.tag').textContent = name;
   return button;
 }
@@ -500,7 +500,7 @@ function journey() {
   const path = trail.map(p => p.x + ',' + p.y).join(' ');
   for (const line of road.querySelectorAll('polyline')) line.setAttribute('points', path);
   const house = field.querySelector('.house');
-  house.src = 'images/houses/' + houses[round] + '.webp';
+  house.src = '../images/houses/' + houses[round] + '.webp';
   house.style.left = right + '%';
   house.style.top = roadY(right) + '%';
   const button = doll(name, pick(colors), pick(colors), 55, 'whole', 'div');
@@ -668,4 +668,4 @@ if (player) {
   add(0);
   start();
   setInterval(clock, 150);
-} else location.replace('index.html');
+} else location.replace('../index.html');
